@@ -35,7 +35,10 @@ export const writing = [
 export type WritingSlug = (typeof writing)[number];
 
 export type WritingPost = {
-  slug: WritingSlug;
+  /** A file essay's slug, or an article written in the admin panel. */
+  slug: string;
+  /** "file": content/blog/<slug>.en.mdx. "db": written in /admin, stored in Supabase. */
+  source: "file" | "db";
   title: string;
   date: string;
   excerpt: string;

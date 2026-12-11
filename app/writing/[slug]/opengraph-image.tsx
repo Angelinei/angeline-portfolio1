@@ -11,7 +11,8 @@ export function generateStaticParams() {
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const post = getWritingPost((await params).slug)!;
+  const post = await getWritingPost((await params).slug);
+  if (!post) return ogImage({ eyebrow: "Writing", title: "Angéline Poitout" });
   const date = new Date(post.date).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
   return ogImage({ eyebrow: `Writing · ${date}`, title: post.seoTitle ?? post.title });
 }
