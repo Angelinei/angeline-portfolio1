@@ -10,6 +10,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/writing",
 });
 
-export default function WritingPage() {
-  return <WritingIndex posts={getWritingPosts()} />;
+export default async function WritingPage() {
+  return <WritingIndex posts={await getWritingPosts()} />;
 }
