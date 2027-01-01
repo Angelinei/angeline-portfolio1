@@ -183,3 +183,17 @@ export function WritingBody({ slug }: { slug: WritingSlug }) {
     <MDXRemote source={content} components={components} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
   );
 }
+
+/**
+ * An article written in /admin: plain Markdown (format "md", so no JSX or code runs), drawn
+ * with the same components as the file essays.
+ */
+export function MarkdownBody({ source }: { source: string }) {
+  return (
+    <MDXRemote
+      source={source}
+      components={components}
+      options={{ mdxOptions: { format: "md", remarkPlugins: [remarkGfm] } }}
+    />
+  );
+}

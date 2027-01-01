@@ -4,8 +4,8 @@ import { getWritingPosts } from "../lib/writing";
 
 const SITE = "https://angelinepoitout.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getWritingPosts();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getWritingPosts();
 
   return [
     { url: SITE },

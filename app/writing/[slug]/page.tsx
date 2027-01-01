@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WritingArticle } from "../../_components/writing-pages";
-import { WritingBody } from "../../_components/writing-body";
-import { writing } from "../../_data/writing";
-import { getWritingPost, getWritingPosts } from "../../../lib/writing";
+import { MarkdownBody, WritingBody } from "../../_components/writing-body";
+import { isWritingSlug, writing } from "../../_data/writing";
+import { getDbBody, getWritingPost, getWritingPosts } from "../../../lib/writing";
 import { SITE, clip, pageMetadata, pageTitle, personSchema } from "../../../lib/seo";
 import { JsonLd } from "../../_components/json-ld";
 
-// Prerendered from generateStaticParams. Reading params at the top keeps a
-// real 404 for unknown slugs instead of a streamed one.
+// The file essays are prerendered from generateStaticParams. Articles written in /admin
+// render on their first visit and are then cached (expired when the admin saves).
+// Reading params at the top keeps a real 404 for unknown slugs instead of a streamed one.
 export const instant = false;
 
 export function generateStaticParams() {
@@ -19,7 +20,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/writing/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const post = getWritingPost(slug);
+  const post = await getWritingPost(slug);
   if (!post) return {};
   return pageMetadata({
     title: pageTitle(post.seoTitle ?? post.title),
@@ -33,11 +34,12 @@ export async function generateMetadata({
 
 export default async function WritingArticlePage({ params }: PageProps<"/writing/[slug]">) {
   const { slug } = await params;
-  const post = getWritingPost(slug);
+  const post = await getWritingPost(slug);
   if (!post) notFound();
+  const markdown = isWritingSlug(post.slug) ? undefined : await getDbBody(post.slug);
 
   return (
-    <WritingArticle post={post} posts={getWritingPosts()}>
+    <WritingArticle post={post} posts={await getWritingPosts()}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -51,7 +53,7 @@ export default async function WritingArticlePage({ params }: PageProps<"/writing
           author: personSchema,
         }}
       />
-      <WritingBody slug={post.slug} />
+      {isWritingSlug(post.slug) ? <WritingBody slug={post.slug} /> : <MarkdownBody source={markdown ?? ""} />}
     </WritingArticle>
   );
 }
