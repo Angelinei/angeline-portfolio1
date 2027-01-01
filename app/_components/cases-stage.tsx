@@ -22,7 +22,7 @@ import { useLang } from "./use-lang";
 const contact: Slide = {
   id: "contact",
   nav: { EN: "Contact", FR: "Contact" },
-  eyebrow: { EN: "OPEN TO COLLABORATION", FR: "OUVERTE AUX COLLABORATIONS" },
+  eyebrow: { EN: "TAKEN", FR: "INDISPONIBLE" },
   title: { EN: "Say “Hey!”", FR: "Dites « Hey ! »" },
   text: {
     EN: "Send me a message on LinkedIn or by email, okay?",
