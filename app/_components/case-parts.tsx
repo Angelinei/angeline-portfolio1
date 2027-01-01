@@ -42,7 +42,7 @@ export const ui = {
     disciplines: ["Generative AI", "Learning Design", "Digital Products"],
     view: "View project",
     switchLang: "Passer en français",
-    collaborate: "Open to collaboration",
+    collaborate: "Taken",
     newTab: "(opens in a new tab)",
     avatar: "Angéline's avatar, one finger raised, smiling",
   },
@@ -50,7 +50,7 @@ export const ui = {
     disciplines: ["IA générative", "Ingénierie pédagogique", "Produits digitaux"],
     view: "Voir le projet",
     switchLang: "Switch to English",
-    collaborate: "Ouverte aux collaborations",
+    collaborate: "Indisponible",
     newTab: "(nouvel onglet)",
     avatar: "Avatar d'Angéline, un doigt levé, souriante",
   },
@@ -162,8 +162,7 @@ export function SiteHeader({
           </Link>
           <span className="flex items-center gap-2">
             <span aria-hidden="true" className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#22C55E] opacity-60 [animation-duration:2s] motion-reduce:animate-none" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-[#22C55E]" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-[#F59E0B]" />
             </span>
             <a
               href={LINKEDIN}
@@ -908,7 +907,7 @@ export function ProjectVisual({
             <span className="ml-[1cqw] inline-block h-[12cqw] w-[0.8cqw] translate-y-[1.5cqw] animate-pulse bg-[#20201E]" />
           </span>
           <span className="mt-[6cqw] block h-px bg-black/10" />
-          <span className="mt-[3cqw] block text-[3.2cqw] text-black/50">Open to collaboration</span>
+          <span className="mt-[3cqw] block text-[3.2cqw] text-black/50">Taken</span>
         </span>
       )}
 
